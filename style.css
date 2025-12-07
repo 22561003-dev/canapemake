@@ -1,0 +1,198 @@
+/* Global Base Styles (공통 기본 스타일) */
+body {
+    margin: 0;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* -------------------------------------- */
+/* Index Page Styles (.index-body scope)  */
+/* -------------------------------------- */
+.index-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url('via.placeholder.com');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    flex-direction: column;
+}
+
+.index-body .main-title-image {
+    max-width: 80%;
+    height: auto;
+}
+
+.index-body .start-button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    background-color: #ff5733;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    margin-top: 20px;
+}
+
+/* -------------------------------------- */
+/* Main Page Styles (.main-body scope)    */
+/* -------------------------------------- */
+.main-body { 
+    font-family: sans-serif; 
+    padding: 20px; 
+}
+        
+.main-body .controls-label {
+    padding: 10px; 
+    margin: 5px; 
+    background-color: #ffffff;
+    border: 1px solid #503228; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    display: inline-block;
+}
+
+.main-body input[type="checkbox"]:checked + .controls-label {
+    border-radius: 5px;
+    background-color: #EEC2C4;
+    color: #503228;
+}
+
+.main-body .canape-container {
+    position: relative; 
+    width: 400px; 
+    height: 300px; 
+    border: 1px solid #ccc; 
+    margin-top: 20px;
+}
+
+.main-body .ingredient-img {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    display: none;
+}
+
+.main-body .base-img { 
+    display: block; 
+    width: 100%; 
+    height: 100%; 
+}
+
+/* Ingredient Visibility Logic (체크박스에 따른 재료 표시 로직) */
+.main-body #check-C2:checked ~ #check-H ~ #check-T ~ #check-5 ~ #check-M ~ #check-O ~ #check-P ~ #check-N ~ #check-C3 ~ .canape-container #img-C2,
+.main-body #check-H:checked ~ #check-T ~ #check-5 ~ #check-M ~ #check-O ~ #check-P ~ #check-N ~ #check-C3 ~ .canape-container #img-H,
+.main-body #check-T:checked ~ #check-5 ~ #check-M ~ #check-O ~ #check-P ~ #check-N ~ #check-C3 ~ .canape-container #img-T,
+.main-body #check-5:checked ~ #check-M ~ #check-O ~ #check-P ~ #check-N ~ #check-C3 ~ .canape-container #img-5,
+.main-body #check-M:checked ~ #check-O ~ #check-P ~ #check-N ~ #check-C3 ~ .canape-container #img-M,
+.main-body #check-O:checked ~ #check-P ~ #check-N ~ #check-C3 ~ .canape-container #img-O,
+.main-body #check-P:checked ~ #check-N ~ #check-C3 ~ .canape-container #img-P,
+.main-body #check-N:checked ~ #check-C3 ~ .canape-container #img-N,
+.main-body #check-C3:checked ~ .canape-container #img-C3 { 
+    display: block; 
+}
+
+.main-body .info-link {
+    margin-top: 20px; 
+    display: inline-block; 
+    padding: 10px 20px;
+    background-color: #FF626B;
+    color: white; 
+    border: 1px solid #503228;
+    border-radius: 5px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.main-body .info-link:hover {
+    transform: scale(1.03);
+    background-color: #F5535C;
+    border: 1px solid #503228;
+}
+
+/* -------------------------------------- */
+/* Info Page Styles (.info-body scope)    */
+/* -------------------------------------- */
+.info-body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+.info-body .container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.info-body h1 {
+    color: #FF626B;
+    text-align: center;
+    border-bottom: 2px solid #FF626B;
+    padding-bottom: 10px;
+}
+
+.info-body .info-section {
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.info-body .info-title {
+    color: #4A3025;
+    margin: 0;
+    padding: 15px;
+    background-color: #FFFBEF;
+    border-left: 5px solid #F73E6A;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.info-body .info-title:hover {
+    color: #FFFBEF;
+    background-color: #4A3025;
+}
+
+.info-body .fact-card {
+    padding: 0 15px;
+    background-color: #fff;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out, opacity 0.4s ease-in-out, padding 0.5s ease-in-out;
+}
+
+.info-body .info-section:hover .fact-card {
+    max-height: 500px;
+    opacity: 1;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.info-body .home-link {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background-color: #EEC2C4;
+    color: #4A3025;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.info-body .home-link:hover {
+    transform: scale(1.03);
+    background-color: #e6afb2;
+    border: 1px solid #503228;
+}
